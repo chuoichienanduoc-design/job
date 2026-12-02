@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Agent Job Threads</title><meta name="apple-mobile-web-app-title" content="Job Threads"><meta name="robots" content="noindex"></head>
+<body style="font-family:sans-serif;padding:24px;color:#555">Đang tải…
+<script>
+var U = "https://script.google.com/macros/s/AKfycbz8BG3gMm9dbBJKDMLruyL6jmDj8U_8o6bBXbuYyZgb2mG3KZF_dXS_eIF5oPN6zCeKWQ/exec";
+var m = location.hash.match(/k=([0-9a-f]{20,})/), k = m ? m[1] : (localStorage.getItem("ajt_k") || "");
+if (m) localStorage.setItem("ajt_k", k);
+fetch(U, {method: "POST", body: JSON.stringify({k: k, a: "trang"})})
+  .then(function (r) { return r.json(); })
+  .then(function (d) { if (d.loi) { document.body.textContent = d.loi; return; } document.open(); document.write(d.html); document.close(); })
+  .catch(function (e) { document.body.textContent = "Không tải được, kiểm tra mạng rồi mở lại. " + e; });
+</script></body></html>
